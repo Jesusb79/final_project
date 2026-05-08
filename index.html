@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Splash Landing Page</title>
+  <style>
+    :root {
+      --bg: #0d1321;
+      --panel: rgba(255, 255, 255, 0.08);
+      --text: #f8f9ff;
+      --accent: #6f7eff;
+      --accent-2: #40e0d0;
+      --shadow: 0 25px 80px rgba(0,0,0,.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: radial-gradient(circle at top left, rgba(48, 140, 255, .25), transparent 35%),
+                  radial-gradient(circle at right bottom, rgba(64, 224, 208, .18), transparent 30%),
+                  linear-gradient(135deg, #080b16 0%, #12182d 55%, #0d1321 100%);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+    }
+
+    .page {
+      width: min(1180px, 100%);
+      display: grid;
+      gap: 32px;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+    }
+
+    .hero {
+      position: relative;
+      padding: 40px;
+      background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 32px;
+      backdrop-filter: blur(24px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.7;
+    }
+
+    .hero::before {
+      width: 260px;
+      height: 260px;
+      left: -90px;
+      top: -110px;
+      background: rgba(111, 126, 255, .4);
+    }
+
+    .hero::after {
+      width: 220px;
+      height: 220px;
+      right: -70px;
+      bottom: -90px;
+      background: rgba(64, 224, 208, .25);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.16);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: .95rem;
+      margin-bottom: 28px;
+      width: fit-content;
+    }
+
+    .badge span {
+      width: 10px;
+      height: 10px;
+      background: radial-gradient(circle, var(--accent), var(--accent-2));
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 5vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+      margin-bottom: 18px;
+    }
+
+    p.lead {
+      max-width: 620px;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: rgba(248,249,255,.82);
+      margin-bottom: 30px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .btn,
+    .btn-secondary {
+      border: none;
+      color: white;
+      cursor: pointer;
+      padding: 16px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, .16);
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+
+    .btn:hover,
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 30px 60px rgba(15, 23, 42, .22);
+    }
+
+    .stats {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .stat {
+      background: rgba(255,255,255,.06);
+      padding: 22px 20px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.6rem;
+      margin-bottom: 6px;
+    }
+
+    .stat span {
+      color: rgba(248,249,255,.7);
+      font-size: .95rem;
+    }
+
+    .side-panel {
+      display: grid;
+      gap: 24px;
+    }
+
+    .panel {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .panel h2 {
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+    }
+
+    .panel p {
+      color: rgba(248,249,255,.78);
+      line-height: 1.8;
+      margin-bottom: 18px;
+    }
+
+    .random-card {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 24px;
+      padding: 22px;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .random-card p {
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+    }
+
+    .random-card button {
+      width: 100%;
+    }
+
+    .feature-grid {
+      display: grid;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .feature {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 18px;
+      padding: 18px;
+      transition: transform .25s ease, background .25s ease;
+    }
+
+    .feature:hover {
+      transform: translateY(-3px);
+      background: rgba(255,255,255,.08);
+    }
+
+    .feature strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .feature span {
+      color: rgba(248,249,255,.75);
+      font-size: .95rem;
+      line-height: 1.7;
+    }
+
+    .floating-shapes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .float {
+      position: absolute;
+      width: 92px;
+      height: 92px;
+      border-radius: 42px;
+      opacity: .32;
+      animation: float 10s ease-in-out infinite;
+      background: linear-gradient(135deg, rgba(111,126,255,.7), rgba(64,224,208,.45));
+      filter: blur(2px);
+    }
+
+    .float:nth-child(2) {
+      width: 116px;
+      height: 116px;
+      top: 12%;
+      left: 80%;
+      animation-duration: 13s;
+      opacity: .24;
+    }
+
+    .float:nth-child(3) {
+      width: 70px;
+      height: 70px;
+      top: 70%;
+      left: 20%;
+      animation-duration: 11s;
+      opacity: .28;
+    }
+
+    .float:nth-child(4) {
+      width: 134px;
+      height: 134px;
+      top: 55%;
+      left: 78%;
+      animation-duration: 16s;
+      opacity: .18;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) translateX(0); }
+      50% { transform: translateY(-24px) translateX(14px); }
+    }
+
+    .footer {
+      margin-top: 12px;
+      color: rgba(248,249,255,.62);
+      font-size: .95rem;
+    }
+
+    @media (max-width: 900px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .hero,
+      .panel {
+        padding: 24px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-group {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="badge"><span></span> Fresh. Random. Alive.</div>
+      <h1>Blast off into a playful, random landing experience.</h1>
+      <p class="lead">A landing page that delivers a bright splash of motion, surprising facts, and micro-interactions whenever you need a more memorable first impression.</p>
+
+      <div class="cta-group">
+        <button class="btn" id="funButton">Surprise Me!</button>
+        <button class="btn-secondary" id="exploreButton">Explore Features</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <strong>434</strong>
+          <span>Happy visitors this week</span>
+        </div>
+        <div class="stat">
+          <strong>9.8s</strong>
+          <span>Average session sparkle</span>
+        </div>
+        <div class="stat">
+          <strong>12</strong>
+          <span>Random ideas generated</span>
+        </div>
+      </div>
+
+      <div class="floating-shapes">
+        <div class="float" style="top: 14%; left: 16%;"></div>
+        <div class="float"></div>
+        <div class="float"></div>
+        <div class="float"></div>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <section class="panel">
+        <h2>Today's Random Prompt</h2>
+        <div class="random-card">
+          <p id="randomText">Press the button to reveal a playful prompt, an emoji-powered idea, or a small challenge that sparks curiosity.</p>
+          <button class="btn-secondary" id="randomizeButton">Generate a Random Prompt</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>What Makes It Fun?</h2>
+        <div class="feature-grid">
+          <div class="feature">
+            <strong>Interactive delight</strong>
+            <span>Buttons and cards respond with smooth motion and bright gradients.</span>
+          </div>
+          <div class="feature">
+            <strong>Unexpected content</strong>
+            <span>Random prompts and micro-interactions keep the page feeling alive.</span>
+          </div>
+          <div class="feature">
+            <strong>Soft neon glow</strong>
+            <span>The palette blends deep blue with electric teal to create a night-sky glow.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer">Built with HTML, CSS, and JavaScript for a fun, modern landing page vibe.</div>
+    </aside>
+  </main>
+
+  <script>
+    const prompts = [
+      "Create a mini story about a glowing comet and a curious cat.",
+      "Design a secret handshake between two pixels.",
+      "Imagine your morning coffee could talk—what would it say?",
+      "Pick a superpower that only works on rainy days.",
+      "Name a new planet based on your favorite color.",
+      "Describe a dance that only bubbles can do.",
+      "Write a slogan for a spaceship-themed lemonade stand.",
+      "What if the moon took selfies? Capture the caption.",
+      "Invent a playful gadget that helps plants vibe better.",
+      "Choose three emojis to summarize your day in the future."
+    ];
+
+    const funButton = document.getElementById('funButton');
+    const exploreButton = document.getElementById('exploreButton');
+    const randomizeButton = document.getElementById('randomizeButton');
+    const randomText = document.getElementById('randomText');
+
+    function getRandomPrompt() {
+      return prompts[Math.floor(Math.random() * prompts.length)];
+    }
+
+    function popMessage(message) {
+      randomText.textContent = message;
+    }
+
+    funButton.addEventListener('click', () => {
+      const funMessages = [
+        "✨ Fresh surprise unlocked!",
+        "🎉 You just triggered a burst of creativity!",
+        "🚀 Ready for the next playful idea?",
+        "🌈 A random spark is on its way!"
+      ];
+      const message = funMessages[Math.floor(Math.random() * funMessages.length)];
+      popMessage(message + ' Click the button below to reveal a prompt.');
+    });
+
+    exploreButton.addEventListener('click', () => {
+      const section = document.querySelector('.panel');
+      section.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    randomizeButton.addEventListener('click', () => {
+      popMessage(getRandomPrompt());
+      randomizeButton.textContent = 'Give me another!';
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      popMessage(getRandomPrompt());
+    });
+  </script>
+</body>
+</html>
